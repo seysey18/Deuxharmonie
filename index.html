@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeuxHarmonie — Luxury Loungewear</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #FDFCFB;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 2rem;
+            position: relative;
+            background: linear-gradient(to bottom, #FDFCFB 0%, #F8F7F5 100%);
+        }
+
+        .content {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* Logo with elegant animation */
+        .logo-container {
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInDown 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 5.5rem;
+            font-weight: 200;
+            letter-spacing: 0.25em;
+            color: #1a1a1a;
+            font-family: 'Italiana', serif;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: #8B7355;
+            font-weight: 400;
+            margin-top: 1.5rem;
+        }
+
+        /* Elegant divider */
+        .divider {
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, #D4C4B0, transparent);
+            margin: 4rem auto;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .coming-soon {
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.4em;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 0.6s forwards;
+        }
+
+        .description {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #4a4a4a;
+            margin-bottom: 4rem;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 0.9s forwards;
+        }
+
+        /* Brand values - clean text layout */
+        .brand-values {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+            margin: 5rem 0;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 1.2s forwards;
+        }
+
+        .value-text {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #8B7355;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .value-text::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 1px;
+            background: #D4C4B0;
+        }
+
+        /* Email signup section */
+        .email-signup {
+            margin-top: 5rem;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 1.5s forwards;
+        }
+
+        .email-signup h3 {
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 0;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #D4C4B0;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .email-form:focus-within {
+            border-color: #8B7355;
+            box-shadow: 0 4px 20px rgba(139, 115, 85, 0.1);
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 1.2rem 2rem;
+            border: none;
+            background: transparent;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #1a1a1a;
+            letter-spacing: 0.1em;
+        }
+
+        .email-input:focus {
+            outline: none;
+        }
+
+        .email-input::placeholder {
+            color: #B8A895;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+        }
+
+        .notify-btn {
+            padding: 1.2rem 3rem;
+            background: #1a1a1a;
+            color: #FDFCFB;
+            border: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        .notify-btn:hover {
+            background: #2d2d2d;
+            letter-spacing: 0.3em;
+        }
+
+        .success-message {
+            display: none;
+            color: #8B7355;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            font-weight: 300;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        /* Social links */
+        .social-links {
+            margin-top: 6rem;
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 1.8s forwards;
+        }
+
+        .social-link {
+            color: #8B7355;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            opacity: 0.7;
+        }
+
+        .social-link:hover {
+            color: #1a1a1a;
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 5rem;
+            font-size: 0.7rem;
+            color: #B8A895;
+            letter-spacing: 0.2em;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 2s forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3rem;
+                letter-spacing: 0.2em;
+            }
+
+            .coming-soon {
+                font-size: 0.85rem;
+            }
+
+            .description {
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+            .brand-values {
+                gap: 3rem;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .divider {
+                height: 60px;
+                margin: 3rem auto;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="logo-container">
+                <h1 class="logo">DeuxHarmonie</h1>
+                <p class="tagline">LUXURY LOUNGEWEAR</p>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <h2 class="coming-soon">Coming Soon</h2>
+            
+            <p class="description">
+                We are meticulously crafting an exclusive collection designed for the discerning woman who embodies both grace and confidence. Our thoughtfully designed two-piece sets celebrate every curve, offering unparalleled comfort wrapped in understated luxury—pieces that move with you, empower you, and elevate your everyday.
+            </p>
+
+            <div class="brand-values">
+                <p class="value-text">Luxury</p>
+                <p class="value-text">Comfort</p>
+                <p class="value-text">Inclusive</p>
+                <p class="value-text">Timeless</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="email-signup">
+                <h3>Join The Waitlist</h3>
+                <form class="email-form" id="emailForm" action="https://formspree.io/f/xnnldqdd" method="POST">
+                    <input 
+                        type="email" 
+                        name="email"
+                        class="email-input" 
+                        placeholder="Enter your email address" 
+                        required
+                        id="emailInput"
+                    >
+                    <button type="submit" class="notify-btn">Submit</button>
+                </form>
+                <p class="success-message" id="successMessage">Welcome to DeuxHarmonie. You'll be among the first to know.</p>
+            </div>
+
+            <div class="social-links">
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" aria-label="Pinterest">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" aria-label="TikTok">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <p class="footer">© 2024 DeuxHarmonie — All Rights Reserved</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('emailForm').addEventListener('submit', function(e) {
+            // Let Formspree handle the submission, but show success message
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.add('show');
+                document.getElementById('emailInput').value = '';
+                
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.remove('show');
+                }, 5000);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
